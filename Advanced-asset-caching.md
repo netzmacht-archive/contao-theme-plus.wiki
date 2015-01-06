@@ -76,7 +76,7 @@ return null;
 
 The example contains 2 scripts, one for mobile including `mobile.js` and `script.js` and one for non-mobile clients only including `script.js`. In the Contao backend, there is a mobile platform filter enabled for the `mobile.js` file.
 
-And yes, this IS php code. The complete logic will be pre-compiled and written as PHP into the cache. These generated php code will be evaluated on the request. This is still much faster, then fetch all assets from the database and evaluate them.
+And yes, this IS php code. The complete logic will be pre-compiled and written as php code into the cache. These generated php code will be evaluated on the request. This is still much faster, then fetch all assets from the database and evaluate them.
 
 FAQ
 ---
