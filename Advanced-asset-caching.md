@@ -78,6 +78,12 @@ The example contains 2 scripts, one for mobile including `mobile.js` and `script
 
 And yes, this IS php code. The complete logic will be pre-compiled and written as PHP into the cache. These generated php code will be evaluated on the request. This is still much faster, then fetch all assets from the database and evaluate them.
 
+Facts
+-----
+
+* Theme+ disable the weekly clearing of the script cache.
+* Theme+ disable the clear script cache maintenance operation. Use the "build cache" operation from Theme+ instead.
+
 Known limitations
 -----------------
 
