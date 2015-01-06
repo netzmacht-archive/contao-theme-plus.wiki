@@ -85,6 +85,10 @@ FAQ
 
 Yes it is, in the maintenance operation you can select a frontend user. This frontend user must have access to all protected pages! But be careful, only protected pages will be cached with the selected frontend user, all other pages will be processed as guests.
 
+### It is possible to disable the advanced asset caching ability?
+
+Yes it is, the advanced asset caching ability can be disabled in the system settings. This will disable the page-asset-caching, not the file caching. In other words, disable the advanced asset caching will force Theme+ to work like version 4 or prior.
+
 Facts
 -----
 
