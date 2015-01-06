@@ -78,6 +78,13 @@ The example contains 2 scripts, one for mobile including `mobile.js` and `script
 
 And yes, this IS php code. The complete logic will be pre-compiled and written as PHP into the cache. These generated php code will be evaluated on the request. This is still much faster, then fetch all assets from the database and evaluate them.
 
+FAQ
+---
+
+### It is possible to cache assets from protected pages?
+
+Yes it is, in the maintenance operation you can select a frontend user. This frontend user must have access to all protected pages! But be careful, only protected pages will be cached with the selected frontend user, all other pages will be processed as guests.
+
 Facts
 -----
 
