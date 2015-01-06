@@ -1,0 +1,81 @@
+Since version 5 Theme+ comes with an advanced asset caching mechanism.
+In prior versions Theme+ only cache the generated asset file and do not regenerate the asset if not necessary. But this implies to fetch all assets for a page, evaluate the filters and check the asset files. The advanced asset caching contains more than just the asset file. It is a compiled set of assets, their filter settings and the include HTML. In fact, the cache looks like this:
+
+```php
+/**
+ * Assets cache
+ *
+ * created at: Tue, 06 Jan 2015 10:47:11 +0100
+ * page id: 48
+ * layout id: 17
+ */
+
+if ($mobileDetect->isMobile()) {
+    /*
+     * Debug information:
+     *
+     * collection(Assetic\Asset\AssetCollection) {
+     *   target path: assets/js/c86f07b6-collection.js
+     *   last modified: 1417550415
+     *   elements: [
+     *     delegator(Bit3\Contao\ThemePlus\Asset\DatabaseAsset) {
+     *       type: js
+     *       delegate: [
+     *         asset(Assetic\Asset\FileAsset) {
+     *           source path: files/theme/mobile.js
+     *           source root: /var/www/contao
+     *           target path: assets/js/c86f07b6-collection_script_1.js
+     *           last modified: 1417550415
+     *         }
+     *       ]
+     *     },
+     *     delegator(Bit3\Contao\ThemePlus\Asset\DatabaseAsset) {
+     *       type: js
+     *       delegate: [
+     *         asset(Assetic\Asset\FileAsset) {
+     *           source path: files/theme/script.js
+     *           source root: /var/www/contao
+     *           target path: assets/js/c86f07b6-collection_script_2.js
+     *           last modified: 1417550415
+     *         }
+     *       ]
+     *     }
+     * }
+     */
+    return '<script src="assets/js/c86f07b6-collection.js"></script>
+}
+
+if (true) {
+    /*
+     * Debug information:
+     *
+     * collection(Assetic\Asset\AssetCollection) {
+     *   target path: assets/js/d2c3a3fd-collection.js
+     *   last modified: 1417550415
+     *   elements: [
+     *     delegator(Bit3\Contao\ThemePlus\Asset\DatabaseAsset) {
+     *       type: js
+     *       delegate: [
+     *         asset(Assetic\Asset\FileAsset) {
+     *           source path: files/theme/script.js
+     *           source root: /var/www/contao
+     *           target path: assets/js/d2c3a3fd-collection_script_1.js
+     *           last modified: 1417550415
+     *         }
+     *       ]
+     *     }
+     * }
+     */
+    return '<script src="assets/js/d2c3a3fd-collection.js"></script>
+}
+
+return null;
+```
+
+The example contains 2 scripts, one for mobile including `mobile.js` and `script.js` and one for non-mobile clients only including `script.js`. In the Contao backend, there is a mobile platform filter enabled for the `mobile.js` file.
+
+Known limitations
+-----------------
+
+* Similar to the website cache from Contao, the assets cache will not work with dynamically added assets, based on the request data. But it allows you to cache the assets, even if the website cache is disabled.
+* The maintenance operation will break if a page containing an "Automatic logout" module. Disable the caching for such pages in the page expert settings.
