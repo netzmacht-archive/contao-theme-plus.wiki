@@ -1,5 +1,50 @@
 Since version 5 Theme+ comes with an advanced asset caching mechanism.
-In prior versions Theme+ only cache the generated asset file and do not regenerate the asset if not necessary. But this implies to fetch all assets for a page, evaluate the filters and check the asset files. The advanced asset caching contains more than just the asset file. It is a compiled set of assets, their filter settings and the include HTML. In fact, the cache looks like this:
+
+In prior versions Theme+ only cache the generated asset file and do not regenerate the asset if not necessary. But this implies to fetch all assets (from the database) for a page, evaluate the filters and check the asset files.
+This cache also contains pre-rendered relations between pages and assets, including the filter conditions.
+
+In pseudo logic, the cache work like this:
+
+```php
+if ( isMobile() ) {
+    return '<script src="assets/js/mobile.js"></script>
+<script src="assets/js/script.js"></script>';
+}
+if ( not isMobile() ) {
+    return '<script src="assets/js/script.js"></script>';
+}
+return null;
+```
+
+The cache depend on pre-compiled assets, stored in the corresponding `assets` directory. If the asset get deleted and the advanced asset caching is used, Theme+ is unable to detect that the asset is missing.
+
+FAQ
+---
+
+### It is possible to cache assets from protected pages?
+
+Yes it is, in the maintenance operation you can select a frontend user. This frontend user must have access to all protected pages! But be careful, only protected pages will be cached with the selected frontend user, all other pages will be processed as guests.
+
+### It is possible to disable the advanced asset caching ability?
+
+Yes it is, the advanced asset caching ability can be disabled in the system settings. This will disable the page-asset-caching, not the file caching. In other words, disable the advanced asset caching will force Theme+ to work like version 4 or prior.
+
+Facts
+-----
+
+* Theme+ disable the weekly clearing of the script cache.
+* Theme+ disable the clear script cache maintenance operation. Use the "build cache" operation from Theme+ instead.
+
+Known limitations
+-----------------
+
+* Similar to the website cache from Contao, the assets cache will not work with dynamically added assets, based on the request data. But it allows you to cache the assets, even if the website cache is disabled.
+* The maintenance operation will break if a page containing an "Automatic logout" module. Disable the caching for such pages in the page expert settings.
+
+Under the hood
+--------------
+
+A cache entry look like this (you can see this while using the "Analyse cache" maintenance feature):
 
 ```php
 /**
@@ -77,26 +122,3 @@ return null;
 The example contains 2 scripts, one for mobile including `mobile.js` and `script.js` and one for non-mobile clients only including `script.js`. In the Contao backend, there is a mobile platform filter enabled for the `mobile.js` file.
 
 And yes, this IS php code. The complete logic will be pre-compiled and written as php code into the cache. These generated php code will be evaluated on the request. This is still much faster, then fetch all assets from the database and evaluate them.
-
-FAQ
----
-
-### It is possible to cache assets from protected pages?
-
-Yes it is, in the maintenance operation you can select a frontend user. This frontend user must have access to all protected pages! But be careful, only protected pages will be cached with the selected frontend user, all other pages will be processed as guests.
-
-### It is possible to disable the advanced asset caching ability?
-
-Yes it is, the advanced asset caching ability can be disabled in the system settings. This will disable the page-asset-caching, not the file caching. In other words, disable the advanced asset caching will force Theme+ to work like version 4 or prior.
-
-Facts
------
-
-* Theme+ disable the weekly clearing of the script cache.
-* Theme+ disable the clear script cache maintenance operation. Use the "build cache" operation from Theme+ instead.
-
-Known limitations
------------------
-
-* Similar to the website cache from Contao, the assets cache will not work with dynamically added assets, based on the request data. But it allows you to cache the assets, even if the website cache is disabled.
-* The maintenance operation will break if a page containing an "Automatic logout" module. Disable the caching for such pages in the page expert settings.
