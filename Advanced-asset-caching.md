@@ -3,7 +3,7 @@ Since version 5 Theme+ comes with an advanced asset caching mechanism.
 In prior versions Theme+ only cache the generated asset file and do not regenerate the asset if not necessary. But this implies to fetch all assets (from the database) for a page, evaluate the filters and check the asset files.
 This cache also contains pre-rendered relations between pages and assets, including the filter conditions.
 
-In pseudo logic, the cache work like this:
+In pseudo logic, the cached information look like this:
 
 ```php
 if ( isMobile() ) {
@@ -16,7 +16,7 @@ if ( not isMobile() ) {
 return null;
 ```
 
-The cache depend on pre-compiled assets, stored in the corresponding `assets` directory. If the asset get deleted and the advanced asset caching is used, Theme+ is unable to detect that the asset is missing.
+The cache depend on pre-compiled assets, stored in the corresponding `assets` directory. If the asset get deleted and the advanced asset caching is used, Theme+ is unable to detect that the asset is missing. This behavior is very similar to the website caching from Contao.
 
 FAQ
 ---
