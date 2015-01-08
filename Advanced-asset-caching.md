@@ -33,7 +33,7 @@ Facts
 -----
 
 * Theme+ disable the weekly clearing of the script cache.
-* Theme+ disable the clear script cache maintenance operation. Use the "build cache" operation from Theme+ instead.
+* Theme+ disable the clear script cache maintenance operation. Use the "build cache" maintenance operation provided by Theme+ instead.
 
 Known limitations
 -----------------
