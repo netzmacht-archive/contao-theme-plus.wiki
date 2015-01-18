@@ -1,3 +1,3 @@
 Welcome to the Theme+ wiki!
 
-* [Advanced asset caching](advanced_asset_caching)
+* [Advanced asset caching](Advanced-asset-caching-%5BAAC%5D)
