@@ -4,7 +4,7 @@ The 5. generation of Theme+ is more than an enhancement, it is a complete rewrit
 This version of Theme+ use services, dependency injection, events and caches.
 Fortunately the database is still compatible with its previous versions, updates are possible with little limitations.
 
-## Assetic Integration 2
+## Assetic 2
 
 Theme+ 5 based on [assetic integration](https://github.com/bit3/contao-assetic) version 2. The new version of assetic also use services, dependency injection and events.
 
