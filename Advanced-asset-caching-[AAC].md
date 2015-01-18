@@ -1,4 +1,4 @@
-Since version 5 Theme+ comes with an advanced asset caching mechanism.
+Since version 5 Theme+ comes with an advanced asset caching [AAC] mechanism.
 
 In prior versions Theme+ only cache the generated asset file and do not regenerate the asset if not necessary. But this implies to fetch all assets (from the database) for a page, evaluate the filters and check the asset files.
 This cache also contains pre-rendered relations between pages and assets, including the filter conditions.
@@ -16,29 +16,32 @@ if ( not isMobile() ) {
 return null;
 ```
 
-The cache depend on pre-compiled assets, stored in the corresponding `assets` directory. If the asset get deleted and the advanced asset caching is used, Theme+ is unable to detect that the asset is missing. This behavior is very similar to the website caching from Contao.
+The cache depend on pre-compiled assets, stored in the corresponding `assets` directory. If the asset get deleted and the AAC is used, Theme+ is unable to detect that the asset is missing. This behavior is very similar to the website caching from Contao.
 
 FAQ
 ---
+
+### Why is the AAC important to me?
+
+The AAC is important, if you use the asset filter. The AAC pre-compile all combinations of assets, depending on the filter settings. These informations can be used in combination with the Contao page cache. **Without AAC it is impossible to combine asset filters with Contaos page caching!**
 
 ### It is possible to cache assets from protected pages?
 
 Yes it is, in the maintenance operation you can select a frontend user. This frontend user must have access to all protected pages! But be careful, only protected pages will be cached with the selected frontend user, all other pages will be processed as guests.
 
-### It is possible to disable the advanced asset caching ability?
+### It is possible to disable the AAC ability?
 
-Yes it is, the advanced asset caching ability can be disabled in the system settings. This will disable the page-asset-caching, not the file caching. In other words, disable the advanced asset caching will force Theme+ to work like version 4 or prior.
+Yes it is, the AAC ability can be disabled in the system settings. This will disable the page-asset-caching, not the file caching. In other words, disable the AAC will force Theme+ to work like version 4 or prior.
 
 Facts
 -----
 
 * Theme+ disable the weekly clearing of the script cache.
-* Theme+ disable the clear script cache maintenance operation. Use the "build cache" maintenance operation provided by Theme+ instead.
 
 Known limitations
 -----------------
 
-* Similar to the website cache from Contao, the assets cache will not work with dynamically added assets, based on the request data. But it allows you to cache the assets, even if the website cache is disabled.
+* Similar to the website cache from Contao, the assets cache will not work with dynamically added assets, based on the request data.
 * The maintenance operation will break if a page containing an "Automatic logout" module. Disable the caching for such pages in the page expert settings.
 
 Under the hood
